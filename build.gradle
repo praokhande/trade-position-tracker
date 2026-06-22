@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+def springVersion = '6.2.19'
+
+dependencies {
+    // Core Spring Context (Includes IoC, Dependency Injection, Beans, and Core)
+    implementation("org.springframework:spring-context:$springVersion")
+
+    // Optional: Add Web support if building a traditional Spring MVC app
+    // implementation("org.springframework:spring-webmvc:$springVersion")
+
+    // Optional: Add Testing framework
+    testImplementation("org.springframework:spring-test:$springVersion")
+    testImplementation platform('org.junit:junit-bom:6.0.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
